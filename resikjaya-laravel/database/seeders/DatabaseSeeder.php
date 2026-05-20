@@ -1,0 +1,23 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        User::updateOrCreate(
+            ['email' => 'adminresikjaya@gmail.com'],
+            [
+                'nama_lengkap' => 'Admin ResikJaya',
+                'password_hash' => Hash::make('Admin123'),
+                'role' => 'admin',
+                'status' => 'active',
+            ]
+        );
+    }
+}
